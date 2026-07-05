@@ -1,0 +1,32 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Skipping creating a lockfile at /data/data/com.termux/files/home/JustSee1/justsee1/.next/lock because we're using WASM bindings
+   ▲ Next.js 16.0.0 (webpack)
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Compiled successfully in 14.1s
+   Running TypeScript ...
+   Collecting page data ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Generating static pages (0/22) ...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+   Generating static pages (5/22) 
+   Generating static pages (10/22) 
+   Generating static pages (16/22) 
+ ⨯ useSearchParams() should be wrapped in a suspense boundary at page "/order-success". Read more: https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout
+    at S (/data/data/com.termux/files/home/JustSee1/justsee1/.next/server/chunks/198.js:2:2111)
+    at p (/data/data/com.termux/files/home/JustSee1/justsee1/.next/server/chunks/198.js:27:9191)
+    at j (/data/data/com.termux/files/home/JustSee1/justsee1/.next/server/app/order-success/page.js:1:1077)
+    at ir (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:84433)
+    at ia (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:86252)
+    at il (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:107981)
+    at is (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:105399)
+    at ii (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:84785)
+    at ia (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:86301)
+    at ia (/data/data/com.termux/files/home/JustSee1/justsee1/node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js:2:104739)
+Error occurred prerendering page "/order-success". Read more: https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /order-success/page: /order-success, exiting the build.
+ ⨯ Next.js build worker exited with code: 1 and signal: null

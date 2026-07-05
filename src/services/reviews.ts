@@ -15,7 +15,6 @@ export async function getReviews(productId: number) {
 export async function addReview(review: {
   product_id: number;
   customer_name: string;
-  customer_phone: string;
   rating: number;
   comment: string;
 }) {

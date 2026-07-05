@@ -37,4 +37,10 @@ export async function getDashboardStats() {
   });
 
   return {
-   
+    products: products || 0,
+    orders: orders || 0,
+    sales: totalSales,
+    pending,
+    lowStock: lowStock || [],
+  };
+}

@@ -1,16 +1,16 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
-export default function OrderSuccessPage() {
+function OrderSuccessContent() {
   const searchParams = useSearchParams();
-  const orderNumber = searchParams.get("id");
+  const orderNumber = searchParams.get("id") ?? "";
 
   return (
     <main className="min-h-screen bg-[#F8F5EF] flex items-center justify-center px-5">
-
       <div className="w-full max-w-xl rounded-3xl bg-white p-10 text-center shadow-xl">
 
         <CheckCircle
@@ -27,7 +27,6 @@ export default function OrderSuccessPage() {
         </p>
 
         <div className="mt-8 rounded-2xl bg-[#F8F5EF] p-5">
-
           <p className="text-gray-500">
             Order Number
           </p>
@@ -35,7 +34,6 @@ export default function OrderSuccessPage() {
           <h2 className="mt-2 text-3xl font-black text-[#264653]">
             #{orderNumber}
           </h2>
-
         </div>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -57,7 +55,14 @@ export default function OrderSuccessPage() {
         </div>
 
       </div>
-
     </main>
+  );
+}
+
+export default function OrderSuccessPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <OrderSuccessContent />
+    </Suspense>
   );
 }

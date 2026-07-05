@@ -24,6 +24,13 @@ type Product = {
   stock: number;
 };
 
+type ProductImage = {
+  id: number;
+  image_url: string;
+  is_main: boolean;
+  sort_order: number;
+};
+
 export default function ProductPage() {
   const params = useParams();
   const id = Number(params.id);
@@ -37,29 +44,45 @@ export default function ProductPage() {
   } = useWishlist();
 
   const [product, setProduct] = useState<Product | null>(null);
+  const [images, setImages] = useState<ProductImage[]>([]);
+  const [selectedImage, setSelectedImage] = useState("");
   const [loading, setLoading] = useState(true);
+useEffect(() => {
+  loadProduct();
+}, []);
 
-  useEffect(() => {
-    loadProduct();
-  }, []);
-
-  async function loadProduct() {
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) {
-      console.error(error);
-    }
-
-    if (data) {
-      setProduct(data as Product);
-    }
-
-    setLoading(false);
-  }
+ async function loadProduct() {
+   const { data, error } = await supabase
+     .from("products")
+     .select("*")
+     .eq("id", id)
+     .single();
+ 
+   if (error) {
+     console.error(error);
+     setLoading(false);
+     return;
+   }
+ 
+   if (data) {
+     setProduct(data as Product);
+ 
+     const { data: gallery } = await supabase
+       .from("product_images")
+       .select("*")
+       .eq("product_id", id)
+       .order("sort_order");
+ 
+     if (gallery && gallery.length > 0) {
+       setImages(gallery as ProductImage[]);
+       setSelectedImage(gallery[0].image_url);
+     } else {
+       setSelectedImage(data.image);
+     }
+   }
+ 
+   setLoading(false);
+ }
 
   if (loading) {
     return (
@@ -85,15 +108,51 @@ export default function ProductPage() {
 
         <div className="rounded-3xl bg-white p-8 shadow">
 
-          <div className="relative h-[500px]">
-
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              className="object-contain"
-            />
-
+          <div>
+          
+            <div className="relative h-[500px] overflow-hidden rounded-2xl">
+          
+       {selectedImage ? (
+         <Image
+           src={selectedImage}
+           alt={product.name}
+           fill
+           className="object-contain"
+         />
+       ) : (
+         <div className="flex h-full items-center justify-center">
+           No Image
+         </div>
+       )}
+          
+            </div>
+          
+            {images.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-3">
+          
+                {images.map((img) => (
+                  <button
+                    key={img.id}
+                    onClick={() => setSelectedImage(img.image_url)}
+                    className={`overflow-hidden rounded-xl border-2 ${
+                      selectedImage === img.image_url
+                        ? "border-[#2A9D8F]"
+                        : "border-gray-200"
+                    }`}
+                  >
+                    <Image
+                      src={img.image_url}
+                      alt=""
+                      width={90}
+                      height={90}
+                      className="h-20 w-20 object-cover"
+                    />
+                  </button>
+                ))}
+          
+              </div>
+            )}
+          
           </div>
 
         </div>
@@ -139,7 +198,7 @@ export default function ProductPage() {
                     id: product.id,
                     name: product.name,
                     price: product.price,
-                    image: product.image,
+                    image: selectedImage || product.image,
                     stock: product.stock,
                   })
                 }
@@ -156,7 +215,7 @@ export default function ProductPage() {
                         id: product.id,
                         name: product.name,
                         price: product.price,
-                        image: product.image,
+                        image: selectedImage || product.image,
                       })
                 }
                 className="flex h-14 w-14 items-center justify-center rounded-full border"

@@ -41,7 +41,7 @@ export default function ProductCard({
 
         <div className="relative h-56 bg-white">
           <Image
-            src={product.image || "/placeholder.png"}
+            src={product.image}
             alt={product.name}
             fill
             className="object-contain transition duration-300 group-hover:scale-105"

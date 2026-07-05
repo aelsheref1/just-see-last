@@ -10,7 +10,7 @@ import ImageUploader from "@/src/components/admin/ImageUploader";
 export default function NewProductPage() {
   const router = useRouter();
 
-  const [image, setImage] = useState("");
+  const [images, setImages] = useState<string[]>([]);
 
   async function saveProduct(data: {
     name: string;
@@ -21,18 +21,39 @@ export default function NewProductPage() {
     category: string;
     featured: boolean;
   }) {
-    const { error } = await supabase
+    const { data: product, error } = await supabase
       .from("products")
       .insert([
         {
           ...data,
-          image,
+          image: images[0] || "",
         },
-      ]);
+      ])
+      .select()
+      .single();
 
     if (error) {
       alert(error.message);
       return;
+    }
+
+    if (images.length > 0) {
+      const gallery = images.map((url, index) => ({
+        product_id: product.id,
+        image_url: url,
+        sort_order: index,
+        is_main: index === 0,
+        is_360: false,
+      }));
+
+      const { error: galleryError } = await supabase
+        .from("product_images")
+        .insert(gallery);
+
+      if (galleryError) {
+        alert(galleryError.message);
+        return;
+      }
     }
 
     alert("Product Added Successfully");
@@ -50,15 +71,13 @@ export default function NewProductPage() {
         </h1>
 
         <ImageUploader
-          onUploaded={setImage}
+          onUploaded={setImages}
         />
 
         <div className="mt-8">
-
           <ProductForm
             onSubmit={saveProduct}
           />
-
         </div>
 
       </div>

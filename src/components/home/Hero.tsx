@@ -1,38 +1,61 @@
-import Button from "@/src/components/ui/Button";
+import Image from "next/image";
 import Container from "@/src/components/layout/Container";
 
 export default function Hero() {
   return (
-    <section className="bg-[#F8F5F0] py-24">
+    <section className="bg-gradient-to-b from-[#F8F5EF] to-white">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+
+        <div className="grid items-center gap-10 py-16 lg:grid-cols-2">
+
           <div>
-            <span className="rounded-full bg-[#2A4C51]/10 px-4 py-2 text-sm font-medium text-[#2A4C51]">
-              Premium Eyewear
+
+            <span className="rounded-full bg-[#264653]/10 px-4 py-2 text-sm font-semibold text-[#264653]">
+              JUST SEE • NEW COLLECTION
             </span>
 
-            <h1 className="mt-6 text-5xl font-bold leading-tight text-[#2A4C51] lg:text-7xl">
-              SEE THE WORLD
+            <h1 className="mt-8 text-5xl font-black leading-tight text-[#264653] md:text-7xl">
+              Premium
               <br />
-              DIFFERENTLY
+              Eyewear
             </h1>
 
-            <p className="mt-6 max-w-lg text-lg text-gray-600">
-              Discover premium eyewear designed with exceptional craftsmanship,
-              comfort, and timeless style.
+            <p className="mt-6 max-w-lg text-lg leading-8 text-gray-600">
+              Discover handcrafted frames designed with elegance,
+              comfort and timeless style.
             </p>
 
-            <div className="mt-10">
-              <Button>Shop Collection</Button>
+            <div className="mt-10 flex gap-4">
+
+              <button className="rounded-full bg-[#264653] px-8 py-4 font-semibold text-white transition hover:bg-[#1f3d42]">
+                Shop Now
+              </button>
+
+              <button className="rounded-full border border-[#264653] px-8 py-4 font-semibold text-[#264653]">
+                Learn More
+              </button>
+
             </div>
+
           </div>
 
-          <div className="flex justify-center">
-            <div className="flex h-[450px] w-[450px] items-center justify-center rounded-[40px] bg-[#EDE8DF] text-8xl font-bold text-[#2A4C51] shadow-xl">
-              JS
-            </div>
+          <div className="relative">
+
+            <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2A9D8F]/10 blur-3xl" />
+
+            <Image
+              src="/products/1.jpg"
+              alt="JUST SEE"
+              width={700}
+              height={700}
+              priority
+              className="relative mx-auto object-contain"
+            />
+
           </div>
+
         </div>
+
       </Container>
     </section>
   );

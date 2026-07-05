@@ -1,67 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useState } from "react";
-import Container from "./Container";
+import {
+  Search,
+  ShoppingBag,
+  Heart,
+  Menu,
+  X,
+} from "lucide-react";
+
+import { useCart } from "@/src/context/CartContext";
+import { useWishlist } from "@/src/context/WishlistContext";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
+  const { cart } = useCart();
+  const { wishlist } = useWishlist();
+
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-[#F8F5F0]/90 backdrop-blur">
-        <Container>
-          <div className="flex h-16 items-center justify-between">
+      <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
 
-            {/* Mobile Menu */}
-            <button
-              className="md:hidden"
-              onClick={() => setOpen(true)}
-            >
-              <Menu size={26} />
-            </button>
+          <Link href="/" className="text-2xl font-black tracking-wider text-[#264653]">
+            JUST SEE
+          </Link>
 
-            {/* Logo */}
-            <Link
-              href="/"
-              className="text-3xl font-bold tracking-widest text-[#2A4C51]"
-            >
-              JS
+          <nav className="hidden gap-8 font-medium md:flex">
+            <Link href="/">Home</Link>
+          
+            <Link href="/shop">Shop</Link>
+           <Link href="/about">About</Link>
+            <Link href="/track-order">Track Order</Link>
+          
+            <Link href="/wishlist">Wishlist</Link>
+          
+            <Link href="/cart">Cart</Link>
+          </nav>
+
+          <div className="flex items-center gap-4">
+
+            <Link href="/shop">
+              <Search size={22} />
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden items-center gap-8 md:flex">
-              <Link href="/">Home</Link>
-              <Link href="/shop">Shop</Link>
-              <Link href="/collections">Collections</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contact">Contact</Link>
-            </nav>
+            <Link href="/wishlist" className="relative">
+              <Heart size={22} />
 
-            {/* Right Icons */}
-            <div className="flex items-center gap-4">
-              <button>
-                <Search size={22} />
-              </button>
+              {wishlist.length > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
 
-              <button>
-                <ShoppingBag size={22} />
-              </button>
+            <Link href="/cart" className="relative">
+              <ShoppingBag size={22} />
 
-              <button className="hidden md:block">
-                <User size={22} />
-              </button>
-            </div>
+              {cart.length > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+                  {cart.length}
+                </span>
+              )}
+            </Link>
+
+            <button
+              className="md:hidden"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X size={24} /> : <Menu size={24} />}
+            </button>
+
           </div>
-        </Container>
+
+        </div>
       </header>
 
-      <MobileMenu
-        open={open}
-        onClose={() => setOpen(false)}
-      />
+      <MobileMenu open={open} />
     </>
   );
 }
